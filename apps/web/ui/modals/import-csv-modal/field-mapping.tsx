@@ -20,6 +20,7 @@ import {
 import { ChevronDown } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Controller } from "react-hook-form";
+import { toast } from "sonner";
 import { mappableFields, useCsvContext } from ".";
 
 export function FieldMapping() {
@@ -48,6 +49,12 @@ export function FieldMapping() {
             });
           }
         }
+      })
+      .catch((error) => {
+        console.error("Failed to auto-map CSV columns", error);
+        toast.error(
+          "Couldn't auto-map your columns. Please map them manually.",
+        );
       })
       .finally(() => setIsStreaming(false));
   }, [fileColumns, firstRows]);
